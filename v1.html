@@ -39,16 +39,16 @@
       </div>
       <div class="parameter-controls">
         <label class="parameter" for="approach"><span>Approach <output id="approachValue">0%</output></span><input id="approach" type="range" min="0" max="100" step="0.1" value="0"><small><span>DISTANT</span><span>HORIZON</span></small></label>
-        <label class="parameter" for="brightness"><span>Brightness <output id="brightnessValue">1.35×</output></span><input id="brightness" type="range" min="60" max="220" value="135"><small>Disk light</small></label>
+        <label class="parameter" for="brightness"><span>Brightness <output id="brightnessValue">1.35×</output></span><input id="brightness" type="range" min="60" max="220" value="135"></label>
         <label class="parameter" for="inclination"><span>Tilt <output id="inclinationValue">81°</output></span><input id="inclination" type="range" min="0" max="180" value="81"><small>90° edge-on</small></label>
-        <label class="parameter" for="azimuth"><span>Rotation <output id="azimuthValue">0°</output></span><input id="azimuth" type="range" min="0" max="360" value="0"><small>Full orbit</small></label>
+        <label class="parameter" for="azimuth"><span>Rotation <output id="azimuthValue">0°</output></span><input id="azimuth" type="range" min="0" max="360" value="0"></label>
       </div>
       <div class="transport"><button id="autoButton" class="primary-control" type="button" aria-pressed="false">Auto approach ↗</button><div class="transport-row"><button id="pauseButton" type="button" aria-pressed="false">Pause</button><button id="resetButton" type="button">Reset</button></div></div>
     </section>
-    <details class="model-note"><summary><span>How it works</span><b>+</b></summary>
-      <p>Drag to move around or use the arrow keys. Press Space to pause or F for full screen.</p>
-      <p>Try Lite if the animation feels slow.</p>
-      <p>This is a visual simulation. Some effects are simplified.</p>
+    <details class="model-note"><summary><span>Controls</span><b>+</b></summary>
+      <p>Arrow keys to rotate · Space to pause · F for full screen</p>
+      <p>Lite uses less GPU power.</p>
+      <p>Simplified simulation.</p>
     </details>
   </main>
   <script type="module" src="main-v12.js?v=copy-1"></script>
