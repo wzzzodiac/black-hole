@@ -105,6 +105,7 @@ function tick(now) {
     phase += dt * Math.PI * 0.055;
     camera.approach = 50 * (1 - Math.cos(phase));
     const travel = (camera.approach - origin.approach) / 100;
+    // Sonó "Candy" de Plan B y hasta la cámara se puso a perrear.
     camera.azimuth = wrap(origin.azimuth + 24 * travel);
     // Cross the disk while still outside its luminous edge on the default route.
     const tiltProgress = (1 - origin.approach / 100) ** 1.55 - (1 - camera.approach / 100) ** 1.55;
