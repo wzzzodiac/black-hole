@@ -27,16 +27,16 @@ host.prepend(canvas);
 
 if (!navigator.gpu) {
   warning.classList.add('show');
-  gpuReadout.textContent = 'GPU: WebGPU unavailable';
-  statusBox.textContent = 'WebGPU is not available in this browser/device. V1 still works with WebGL.';
+  gpuReadout.textContent = 'Unavailable';
+  statusBox.textContent = 'V2 needs WebGPU.';
   throw new Error('WebGPU unavailable');
 }
 
 const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
 if (!adapter) {
   warning.classList.add('show');
-  gpuReadout.textContent = 'GPU: no compatible adapter';
-  statusBox.textContent = 'No compatible WebGPU adapter was returned.';
+  gpuReadout.textContent = 'Unavailable';
+  statusBox.textContent = 'No compatible GPU found.';
   throw new Error('No WebGPU adapter');
 }
 
@@ -46,7 +46,7 @@ const canvasFormat = navigator.gpu.getPreferredCanvasFormat();
 context.configure({ device, format: canvasFormat, alphaMode: 'opaque' });
 
 device.lost.then(info => {
-  gpuReadout.textContent = 'GPU: device lost';
+  gpuReadout.textContent = 'Connection lost';
   statusBox.textContent = `WebGPU device lost: ${info.message || 'unknown reason'}`;
 });
 
@@ -428,21 +428,21 @@ async function renderFrame(forceRefine = false) {
 
   const started = performance.now();
   device.queue.submit([encoder.finish()]);
-  gpuReadout.textContent = `GPU: tracing ${width}×${height} // ${Math.round(params[2])} steps`;
+  gpuReadout.textContent = `${width} × ${height} · ${Math.round(params[2])} steps`;
   statusBox.textContent = isMoving()
-    ? 'Motion preview: reduced resolution and step budget while the camera is moving.'
-    : 'Tracing curved light paths. The disk shape comes from ray intersections, not a manually bent mesh.';
+    ? 'Showing a preview.'
+    : 'Tracing light…';
 
   try {
     await device.queue.onSubmittedWorkDone();
     if (serial === renderSerial) {
       const ms = Math.round(performance.now() - started);
-      gpuReadout.textContent = `GPU: ${width}×${height} // ${Math.round(params[2])} steps // ${ms} ms`;
+      gpuReadout.textContent = `${width} × ${height} · ${Math.round(params[2])} steps · ${ms} ms`;
       statusBox.textContent = forceRefine
-        ? `Refined frame complete in ~${ms} ms.`
+        ? 'Image refined.'
         : autoApproach
-          ? `Auto approach running at interactive quality // ~${ms} ms per frame.`
-          : `Frame complete in ~${ms} ms. Drag the viewport to orbit or increase the geodesic budget for cleaner bending.`;
+          ? 'Auto approach is on.'
+          : 'Ready.';
     }
   } catch (error) {
     statusBox.textContent = `GPU submission failed: ${error.message}`;
@@ -555,5 +555,5 @@ const resizeObserver = new ResizeObserver(() => {
 resizeObserver.observe(host);
 
 syncOutputs();
-statusBox.textContent = 'WebGPU online. Compiling the first geodesic frame...';
+statusBox.textContent = 'Drawing the first image…';
 queueRender(true);

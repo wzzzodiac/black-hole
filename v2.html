@@ -4,89 +4,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#020203">
-  <meta name="description" content="WebGPU black-hole geodesic renderer beta using per-pixel iterative light paths.">
+  <meta name="description" content="See how light moves around a black hole. Requires WebGPU.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Black Hole V2 // WebGPU Geodesic Beta</title>
+  <title>Black Hole V2 · Geodesic</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23020203%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22%23000%22/><ellipse cx=%2250%22 cy=%2250%22 rx=%2242%22 ry=%229%22 fill=%22none%22 stroke=%22%23fff2d6%22 stroke-width=%226%22/></svg>">
   <link rel="stylesheet" href="style.css?v=1.0.0">
   <style>
-    .version-nav{display:flex;gap:8px;flex-wrap:wrap}.version-nav a{padding:10px 12px;border:1px solid var(--line);color:var(--muted);text-decoration:none;background:#060608;font-size:12px}.version-nav a:hover{color:var(--accent);border-color:var(--line-strong)}.version-badge{display:inline-block;margin-left:8px;padding:3px 6px;border:1px solid rgba(255,204,128,.35);color:#ffcc80;font-size:10px;letter-spacing:.08em;vertical-align:middle}.v2-scene{cursor:grab}.v2-scene.dragging{cursor:grabbing}.compat-warning{display:none;position:absolute;inset:0;z-index:5;padding:24px;place-content:center;text-align:center;background:#030305;color:var(--text)}.compat-warning.show{display:grid}.compat-warning p{max-width:650px;color:var(--muted);line-height:1.65}.compat-warning a{color:var(--accent)}.quality-note{color:#ffcc80}.controls-card .mini-button{width:100%;margin-top:8px}.source-note{margin-top:10px;color:#706879;font-size:10px;line-height:1.5}.source-note a{color:#a99abb}@media(max-width:680px){.version-nav{width:100%}}
+    .version-nav{display:flex;gap:8px;flex-wrap:wrap}.version-nav a{padding:10px 12px;border:1px solid var(--line);color:var(--muted);text-decoration:none;background:#060608;font-size:12px}.version-nav a:hover{color:var(--accent);border-color:var(--line-strong)}.version-badge{display:inline-block;padding:3px 6px;border:1px solid rgba(255,204,128,.35);color:#ffcc80;font-size:10px;letter-spacing:.08em;vertical-align:middle}.v2-scene{cursor:grab}.v2-scene.dragging{cursor:grabbing}.compat-warning{display:none;position:absolute;inset:0;z-index:5;padding:24px;place-content:center;text-align:center;background:#030305;color:var(--text)}.compat-warning.show{display:grid}.compat-warning p{max-width:650px;color:var(--muted);line-height:1.65}.compat-warning a{color:var(--accent)}.quality-note{color:#ffcc80}.controls-card .mini-button{width:100%;margin-top:8px}.source-note{margin-top:10px;color:var(--muted);font-size:12px;line-height:1.5}.source-note a{color:var(--accent)}.details{margin-top:16px}.details summary{cursor:pointer;color:var(--muted);font-size:12px}.details .telemetry{margin-top:10px}@media(max-width:680px){.version-nav{width:100%}}
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="hero">
       <div>
-        <p class="eyebrow">WEBGPU // WGSL // NULL-LIGHT-PATH EXPERIMENT <span class="version-badge">V2 BETA</span></p>
+        <p class="eyebrow">Geodesic <span class="version-badge">Beta</span></p>
         <h1>Black Hole V2</h1>
-        <p class="subtitle">A browser-native geodesic renderer: each output pixel launches a light ray, integrates its curved path on the GPU, and decides whether it escapes to the stars, crosses the accretion disk, or disappears behind the event horizon.</p>
+        <p class="subtitle">This version calculates how light moves around a black hole.</p>
       </div>
-      <div class="version-nav"><a href="index.html">← versions</a><a href="v1.html">V1 final</a><a href="https://github.com/wzzzodiac/black-hole" target="_blank" rel="noreferrer">github ↗</a></div>
+      <div class="version-nav"><a href="index.html">← Versions</a><a href="v1.html">V1</a><a href="https://github.com/wzzzodiac/black-hole" target="_blank" rel="noreferrer">GitHub ↗</a></div>
     </header>
 
     <section class="lab-grid">
       <div class="viewport-card">
-        <div class="viewport-head"><span>WEBGPU COMPUTE TARGET // GEODESIC BETA</span><span id="gpuReadout">GPU: requesting adapter...</span></div>
+        <div class="viewport-head"><span>WebGPU</span><span id="gpuReadout">Starting…</span></div>
         <div id="scene" class="scene v2-scene" aria-label="WebGPU black hole geodesic simulation">
           <div id="compatWarning" class="compat-warning">
-            <div><h2>WebGPU is unavailable.</h2><p>V2 needs a browser/device with WebGPU enabled. V1 remains available and uses WebGL instead.</p><a href="v1.html">Open V1 →</a></div>
+            <div><h2>WebGPU is unavailable.</h2><p>Try V1 with WebGL.</p><a href="v1.html">Open V1 →</a></div>
           </div>
         </div>
-        <div class="viewport-foot"><span>Drag to orbit. Mouse wheel changes approach. Auto approach runs continuously at interactive quality and refines when stopped.</span></div>
+        <div class="viewport-foot"><span>Drag to look around. Scroll to move closer or farther away.</span></div>
       </div>
 
       <aside class="controls-card">
-        <p class="panel-label">GEODESIC PARAMETERS</p>
+        <p class="panel-label">Controls</p>
 
         <label class="control" for="approach">
           <span><b>Approach</b><output id="approachValue">22%</output></span>
           <input id="approach" type="range" min="0" max="100" value="22">
-          <small>Moves the camera from a distant orbit toward the Schwarzschild-radius neighborhood.</small>
         </label>
 
         <label class="control" for="inclination">
-          <span><b>Camera elevation</b><output id="inclinationValue">68°</output></span>
+          <span><b>Tilt</b><output id="inclinationValue">68°</output></span>
           <input id="inclination" type="range" min="8" max="88" value="68">
-          <small>Changes the viewing geometry instead of manually deforming the disk.</small>
         </label>
 
         <label class="control" for="brightness">
-          <span><b>Disk emission</b><output id="brightnessValue">1.10×</output></span>
+          <span><b>Brightness</b><output id="brightnessValue">1.10×</output></span>
           <input id="brightness" type="range" min="55" max="180" value="110">
         </label>
 
         <label class="control" for="steps">
-          <span><b>Geodesic budget</b><output id="stepsValue">360</output></span>
+          <span><b>Light path steps</b><output id="stepsValue">360</output></span>
           <input id="steps" type="range" min="160" max="600" step="20" value="360">
-          <small class="quality-note">More steps = cleaner deep bending, but substantially more compute work.</small>
+          <small class="quality-note">More steps give a clearer image but take longer.</small>
         </label>
 
         <div class="button-grid">
           <button id="autoButton" type="button" aria-pressed="false">AUTO APPROACH</button>
-          <button id="resetButton" type="button">RESET CAMERA</button>
+          <button id="resetButton" type="button">RESET</button>
         </div>
-        <button id="renderButton" class="mini-button" type="button">REFINE FRAME</button>
+        <button id="renderButton" class="mini-button" type="button">REFINE IMAGE</button>
 
-        <div class="telemetry">
-          <div><span>BACKEND</span><strong>WEBGPU</strong></div>
-          <div><span>SHADER</span><strong>WGSL COMPUTE</strong></div>
-          <div><span>INTEGRATOR</span><strong>RK4</strong></div>
-          <div><span>MODEL</span><strong>SCHWARZSCHILD-INSPIRED</strong></div>
-        </div>
-
-        <div class="status-box" id="statusBox">Initializing WebGPU and compiling the geodesic kernel...</div>
-        <div class="source-note">Architecture inspired by the public <a href="https://github.com/kavan010/black_hole" target="_blank" rel="noreferrer">kavan010/black_hole</a> project. V2 is an independent browser/WebGPU implementation; no source code from that repository is copied.</div>
+        <div class="status-box" id="statusBox">Starting WebGPU…</div>
+        <p class="source-note">Based on <a href="https://github.com/kavan010/black_hole" target="_blank" rel="noreferrer">kavan010/black_hole</a>.</p>
+        <details class="details">
+          <summary>Technical details</summary>
+          <div class="telemetry">
+            <div><span>Backend</span><strong>WebGPU</strong></div>
+            <div><span>Shader</span><strong>WGSL compute</strong></div>
+            <div><span>Integrator</span><strong>RK4</strong></div>
+            <div><span>Model</span><strong>Schwarzschild-inspired</strong></div>
+          </div>
+          <p class="source-note">V2 uses its own browser code. It shows a quick preview as you move and adds detail when you stop.</p>
+        </details>
       </aside>
     </section>
-
-    <section class="notes">
-      <div><p class="panel-label">BETA TARGET</p><h2>Physics first. Motion now.</h2></div>
-      <p>V2 keeps the per-pixel geodesic pipeline from the alpha and adds continuous motion using an adaptive render budget: lower resolution and fewer integration steps while the camera moves, followed by a higher-quality refined frame when motion stops.</p>
-    </section>
-
-    <footer><span>BLACK HOLE LAB // V2 BETA 0.2</span><span>WEBGPU REQUIRED // V1 UNTOUCHED</span></footer>
   </main>
 
-  <script type="module" src="v2.js?v=beta-0.2-motion"></script>
+  <script type="module" src="v2.js?v=copy-1"></script>
 </body>
 </html>

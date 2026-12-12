@@ -34,7 +34,7 @@ function syncCamera() {
     const step = key === 'approach' ? Math.round(camera[key] * 10) / 10 : value;
     if ($(key).valueAsNumber !== step) $(key).value = String(step);
   }
-  const stage = camera.approach < 35 ? '01 / DISTANT OBSERVER' : camera.approach < 75 ? '02 / GRAVITATIONAL CAPTURE' : '03 / HORIZON APPROACH';
+  const stage = camera.approach < 35 ? 'Far away' : camera.approach < 75 ? 'Closer' : 'Close up';
   if ($('distanceReadout').textContent !== stage) $('distanceReadout').textContent = stage;
 }
 function syncDisk() {
@@ -52,7 +52,7 @@ function showPerformance(fps) {
   const name = profile[0].toUpperCase() + profile.slice(1);
   const label = (quality.value === 'auto' ? 'Auto · ' : '') + name + (level === 0 ? ' 75%' : '');
   const info = renderer?.info;
-  const stats = staticView() ? 'Render on input' : paused ? 'Frame held / GPU idle' :
+  const stats = staticView() ? 'Manual view' : paused ? 'Paused' :
     fps == null ? 'Measuring FPS' : `${Math.round(fps)} FPS / ${info.width} × ${info.height}`;
   $('fpsReadout').textContent = `${label} / ${stats}`;
 }
@@ -190,7 +190,7 @@ $('resetButton').addEventListener('click', () => {
   $('brightness').value = '135'; mode.value = 'cinematic';
   auto = false; time = 0; paused = reducedMotion.matches;
   syncCamera(); syncDisk(); syncTransport(); render(); schedule();
-  $('statusBox').textContent = 'Reference view restored';
+  $('statusBox').textContent = 'View reset';
 });
 
 let drag;
