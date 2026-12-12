@@ -1,0 +1,100 @@
+/* V1 orbit controls. The launcher and the WebGPU experiment use style.css alone. */
+.cinematic-lab .scene {
+  touch-action: pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cinematic-lab .scene:focus-visible { outline-offset: -2px }
+.cinematic-lab .scene.dragging { cursor: grabbing }
+.cinematic-lab .scene-error { z-index: 1 }
+.cinematic-lab .frame-status,
+.cinematic-lab .observation-heading,
+.cinematic-lab .scene-footer {
+  pointer-events: none;
+  text-shadow: 0 1px 5px #000, 0 0 15px #000;
+}
+.cinematic-lab .scene-footer { bottom: 32px; right: 100px }
+.cinematic-lab .view-toggle {
+  position: absolute;
+  z-index: 2;
+  right: max(30px, env(safe-area-inset-right));
+  bottom: max(15px, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  line-height: 0;
+  color: #dde0e3;
+  background: #080a0d70;
+  border: 1px solid #ffffff38;
+}
+.cinematic-lab .view-toggle:hover { color: var(--accent) }
+.cinematic-lab.immersive { overflow: hidden }
+.cinematic-lab.immersive > :not(.instrument),
+.cinematic-lab.immersive .instrument > :not(.observation),
+.cinematic-lab.immersive .observation > :not(.scene) { visibility: hidden }
+.cinematic-lab.immersive .scene {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  outline: none;
+}
+.cinematic-lab.immersive .scene.idle { cursor: none }
+.scene.idle .view-toggle:not(:focus-visible) { opacity: 0; pointer-events: none }
+.cinematic-lab .console { grid-template-columns: 170px minmax(0, 1fr) 170px; gap: 36px }
+.cinematic-lab .console-title { display: grid; gap: 7px }
+.cinematic-lab .quality-control { gap: 6px; letter-spacing: .1em }
+.cinematic-lab select {
+  min-width: 103px;
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid #3d4145;
+  cursor: pointer;
+  color-scheme: dark;
+}
+.cinematic-lab #statusBox { margin: 0 }
+.cinematic-lab #statusBox:empty { display: none }
+.cinematic-lab .parameter-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px }
+.cinematic-lab .parameter { gap: 9px }
+.cinematic-lab .parameter:has(input:disabled) { opacity: .48 }
+.cinematic-lab input:disabled, .cinematic-lab button:disabled { cursor: default }
+.cinematic-lab button:disabled { opacity: .48; border-color: #3d4145 }
+.cinematic-lab .parameter > span { flex-wrap: wrap; gap: 3px }
+.cinematic-lab .parameter output { margin-left: auto }
+.cinematic-lab .primary-control[aria-pressed=true] { background: #332615; color: var(--accent) }
+@media (max-width: 1190px) {
+  .cinematic-lab .console { gap: 22px; grid-template-columns: 164px minmax(0, 1fr) 154px; align-items: center }
+  .cinematic-lab .console-title { grid-column: auto }
+  .cinematic-lab .parameter-controls { grid-template-columns: 1fr 1fr; gap: 10px 24px; padding: 0 }
+  .cinematic-lab .parameter { gap: 2px }
+  .cinematic-lab .parameter small { display: none }
+}
+@media (max-width: 780px) {
+  .cinematic-lab .observation { height: min(65svh, 100svh - 334px); min-height: 340px }
+  .cinematic-lab button { touch-action: manipulation }
+  .cinematic-lab .console { display: block; padding: 16px 20px 22px }
+  .cinematic-lab .console-title { grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-bottom: 16px }
+  .cinematic-lab .quality-control { grid-column: auto; gap: 3px; font-size: 9px }
+  .cinematic-lab select { min-width: 0; min-height: 44px; padding: 6px; flex: 1 }
+  .cinematic-lab #statusBox { grid-column: 1/-1 }
+  .cinematic-lab .parameter:first-child { grid-column: auto }
+  .cinematic-lab .parameter-controls { gap: 9px 18px }
+  .cinematic-lab input[type=range] { height: 38px }
+  .cinematic-lab .transport { margin-top: 12px; grid-template-columns: 1fr 1fr }
+  .cinematic-lab button { min-height: 44px }
+  .cinematic-lab .key-hint { display: none }
+  .cinematic-lab .scene-footer { right: 78px; bottom: 27px }
+  .cinematic-lab .view-toggle { right: max(16px, env(safe-area-inset-right)); bottom: max(9px, env(safe-area-inset-bottom)) }
+}
+@media (max-width: 380px) {
+  .cinematic-lab .frame-status { gap: 6px; bottom: 58px }
+  .cinematic-lab .console { padding-inline: 14px }
+  .cinematic-lab .quality-control { display: grid }
+  .cinematic-lab .parameter > span, .cinematic-lab .parameter output { font-size: 10px }
+  .cinematic-lab .transport button { padding-inline: 4px; font-size: 10px }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .cinematic-lab .observation { min-height: 0; height: calc(100svh - 66px) }
+  .cinematic-lab .observation-heading { top: 16px; left: 20px }
+  .cinematic-lab h1 { font-size: 24px }
+}

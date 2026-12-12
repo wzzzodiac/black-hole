@@ -9,6 +9,7 @@
   <title>Black Hole // Gravitational Lensing Lab</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23020203%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22%23000%22/><ellipse cx=%2250%22 cy=%2250%22 rx=%2242%22 ry=%229%22 fill=%22none%22 stroke=%22%23fff2d6%22 stroke-width=%226%22/></svg>">
   <link rel="stylesheet" href="style.css?v=cinematic-1">
+  <link rel="stylesheet" href="v1.css?v=orbit-2">
 </head>
 <body class="cinematic-lab">
   <header class="instrument-header">
@@ -17,24 +18,40 @@
   </header>
   <main class="instrument">
     <section class="observation" aria-label="Black hole observation">
-      <div id="scene" class="scene" role="img" aria-label="Animated artistic black hole with an accretion disk and gravitational lensing"></div>
-      <div class="observation-heading"><p class="micro">OBSERVATION 01 <span>—</span> V1 / CINEMATIC</p><h1>Black Hole<span>.</span></h1><p class="scene-caption">At the edge of everything.</p></div>
+      <div id="scene" class="scene" role="group" tabindex="0" aria-label="Black hole orbit. Drag or use arrow keys to rotate. Space pauses motion. F toggles full screen.">
+        <button id="exitFullscreenButton" class="view-toggle" type="button" aria-label="Exit full screen" title="Exit full screen (Esc)" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></svg>
+        </button>
+        <div class="scene-error" id="sceneError" role="status" hidden></div>
+      </div>
+      <div class="observation-heading"><p class="micro">OBSERVATION 01 <span>/</span> V1</p><h1>Black Hole<span>.</span></h1></div>
       <div class="frame-status"><span class="signal-dot"></span><span id="motionReadout">LIVE</span><span id="fpsReadout">Initializing WebGL</span></div>
-      <div class="scene-footer"><span>PROCEDURAL LIGHT STUDY</span><span id="distanceReadout">01 / DISTANT OBSERVER</span></div>
-      <div class="scene-error" id="sceneError" role="status" hidden></div>
+      <div class="scene-footer"><span>DRAG TO ORBIT<span class="key-hint"> · ARROW KEYS</span></span><span id="distanceReadout">01 / DISTANT OBSERVER</span></div>
+      <button id="fullscreenButton" class="view-toggle" type="button" aria-label="Full screen" title="Full screen (F)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+      </button>
     </section>
     <section class="console" aria-label="Observation controls">
-      <div class="console-title"><span class="micro">FLIGHT CONTROLS</span><p>Look closer.</p><span id="statusBox" role="status">Artistic lensing · real-time WebGL</span></div>
+      <div class="console-title">
+        <label class="quality-control" for="mode">VIEW<select id="mode"><option value="cinematic">Cinematic</option><option value="lens">Lens only</option><option value="grid">Grid</option></select></label>
+        <label class="quality-control" for="quality">QUALITY<select id="quality"><option value="auto">Auto</option><option value="lite">Lite</option><option value="balanced">Balanced</option><option value="ultra">Ultra</option></select></label>
+        <span id="statusBox" role="status"></span>
+      </div>
       <div class="parameter-controls">
         <label class="parameter" for="approach"><span>Approach <output id="approachValue">0%</output></span><input id="approach" type="range" min="0" max="100" step="0.1" value="0"><small><span>DISTANT</span><span>HORIZON</span></small></label>
-        <label class="parameter" for="brightness"><span>Disk brightness <output id="brightnessValue">1.35×</output></span><input id="brightness" type="range" min="60" max="220" value="135"><small>Emission / relative scale</small></label>
-        <label class="parameter" for="inclination"><span>Inclination <output id="inclinationValue">76°</output></span><input id="inclination" type="range" min="55" max="86" value="76"><small>Disk plane / degrees</small></label>
+        <label class="parameter" for="brightness"><span>Disk brightness <output id="brightnessValue">1.35×</output></span><input id="brightness" type="range" min="60" max="220" value="135"><small>Relative emission</small></label>
+        <label class="parameter" for="inclination"><span>Inclination <output id="inclinationValue">81°</output></span><input id="inclination" type="range" min="0" max="180" value="81"><small>90° edge-on</small></label>
+        <label class="parameter" for="azimuth"><span>Azimuth <output id="azimuthValue">0°</output></span><input id="azimuth" type="range" min="0" max="360" value="0"><small>Full orbit</small></label>
       </div>
-      <div class="transport"><button id="autoButton" class="primary-control" type="button" aria-pressed="false">Auto approach ↗</button><div class="transport-row"><button id="pauseButton" type="button" aria-pressed="false">Pause</button><button id="resetButton" type="button">Reset</button></div><label class="quality-control" for="quality">QUALITY<select id="quality"><option value="auto">Auto</option><option value="low">Low</option><option value="balanced">Balanced</option><option value="high">High</option></select></label></div>
+      <div class="transport"><button id="autoButton" class="primary-control" type="button" aria-pressed="false">Auto approach ↗</button><div class="transport-row"><button id="pauseButton" type="button" aria-pressed="false">Pause</button><button id="resetButton" type="button">Reset</button></div></div>
     </section>
-    <details class="model-note"><summary><span>ABOUT THIS OBSERVATION</span><span>Cinematic, not exact relativity <b>+</b></span></summary><p>A procedural study of an accretion disk, its distorted secondary images and a photon ring. Orbital turbulence, light bending and brightness asymmetry are artistic approximations, not a numerical Kerr simulation. No image textures, external services or prerecorded footage. For the separate WebGPU geodesic experiment, open <a href="v2.html">V2</a>.</p></details>
+    <details class="model-note"><summary><span>ABOUT THIS OBSERVATION</span><span>Artistic lensing <b>+</b></span></summary>
+      <p>Drag the sky or focus it and use the arrow keys to orbit. Hold Shift for larger steps. Press Space to pause or F for full screen. Manual camera input takes over from Auto approach.</p>
+      <p>Auto starts with Balanced and can switch to Lite for smoother motion. Lite can reduce its resolution to 75% on each axis. Balanced and Ultra keep the selected profile.</p>
+      <p>Cinematic shows the accretion disk. Lens only isolates the distorted sky. Grid reveals how light bends across the view. The disk, light paths and brightness are artistic approximations. The separate <a href="v2.html">V2 experiment</a> explores geodesics with WebGPU.</p>
+    </details>
   </main>
   <footer class="instrument-footer"><span>BLACK HOLE / V1 EVOLVED</span><span>ONE DISK. SEVERAL PATHS FOR LIGHT.</span></footer>
-  <script type="module" src="main-v12.js?v=cinematic-1"></script>
+  <script type="module" src="main-v12.js?v=orbit-2"></script>
 </body>
 </html>

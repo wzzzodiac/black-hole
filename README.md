@@ -2,19 +2,18 @@
 
 A browser black-hole lab with two independent renderers.
 
-## Version 1 — Cinematic / evolved
+## Version 1 — Cinematic
 
-V1 is the **Three.js + GLSL / WebGL** renderer. It deliberately favors cinematic readability over exact relativity.
+Open `v1.html` or choose V1 from the launcher. The Three.js / WebGL 2 lab renders
+a procedural sky and a luminous disk along curved rays. A small lookup table
+is built locally during startup. No external images or services are required.
 
-- Procedural star field and accretion material
-- Stylized upper/lower gravitationally lensed disk images
-- Event horizon, photon-rim treatment and background distortion
-- Disk brightness and inclination controls
-- Deep approach sequence
-- No image textures
-- Broad WebGL browser compatibility
-
-Open `v1.html`, or choose V1 from `index.html`.
+- Drag or focus the view and use the arrow keys to orbit. Hold Shift for larger steps.
+- Try **Auto approach** from Reset to cross the disk plane. Drag or use a camera slider to take over.
+- **Lens only** isolates the distorted star field. **Grid** shows the paths across a segmented disk and sky.
+- Press F for full screen and Space to pause or resume animation. Static views redraw on input.
+- **Auto** starts in Balanced and adapts to sustained changes in frame rate. **Lite** uses a single drawing pass and may lower its resolution. **Balanced** and **Ultra** retain full shading at different resolution limits.
+- Adjust disk emission independently. Reduced motion starts paused.
 
 ## Version 2 — WebGPU geodesic beta
 
@@ -62,7 +61,10 @@ V2 requires a browser/device with WebGPU support. If WebGPU is unavailable, V1 r
 index.html     version selector
 v1.html        V1 observation console
 main-v12.js    V1 lab controller
-black-hole-renderer.js reusable V1 GPU renderer
+black-hole-renderer.js V1 lens, disk and compositing passes
+light-paths.js V1 numerical lookup table
+sky.js         V1 procedural sky GLSL
+v1.css         V1 controls and immersive view
 v2.html        V2 beta page
 v2.js          WebGPU/WGSL geodesic renderer
 style.css      shared UI styling
@@ -70,14 +72,14 @@ style.css      shared UI styling
 
 ## Status
 
-- **V1:** cinematic evolution under visual review; no deployment as part of this change.
+- **V1:** orbital camera and lensing update, local preview.
 - **V2:** beta 0.2 — geodesic rendering plus adaptive continuous motion; visual/physics refinement can continue from here.
 
 ## Visual review and local preview
 
 Run `python -m http.server 8000 --bind 127.0.0.1` from this repository, then open
-[the lab](http://127.0.0.1:8000/v1.html) or [the before/after review](http://127.0.0.1:8000/docs/review.html).
+[the lab](http://127.0.0.1:8000/v1.html) or [the previous V1 comparison](http://127.0.0.1:8000/docs/review.html).
 No build, package install or external services are required. Do not use `file://` for ES modules.
 
-See [visual review](docs/visual-review.md) for comparisons, measurements and limitations,
-and [renderer contract](docs/renderer-contract.md) for the No Hope integration.
+See the [renderer contract](docs/renderer-contract.md) for the current model and limitations.
+The [October visual review](docs/visual-review.md) documents the previous renderer at `42fd046`.
